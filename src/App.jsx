@@ -1645,7 +1645,13 @@ export default function LOiseauTraiteur() {
         table.lf-table { width: 100%; border-collapse: collapse; }
         .lf-table th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; color: var(--ink-soft); padding: 8px 10px; border-bottom: 1px solid var(--line); }
         .lf-table td { padding: 11px 10px; border-bottom: 1px solid var(--line); font-size: 14px; }
+        .lf-table .lf-abbr { display: none; }
         @media (max-width: 560px) {
+          table.lf-table { table-layout: fixed; }
+          .lf-table .lf-col-name { width: 30%; word-break: break-word; }
+          .lf-table .lf-col-total { width: 26%; }
+          .lf-table .lf-full { display: none; }
+          .lf-table .lf-abbr { display: inline; }
           .lf-table th { font-size: 9.5px; letter-spacing: 0; padding: 6px 3px; }
           .lf-table td { font-size: 12.5px; padding: 9px 3px; }
           .lf-table th:first-child, .lf-table td:first-child { padding-left: 0; }
@@ -2413,12 +2419,23 @@ export default function LOiseauTraiteur() {
                 <table className="lf-table">
                   <thead>
                     <tr>
-                      <th>Médecin</th>
-                      {grandCounts.entree > 0 && <th>Entrées</th>}
+                      <th className="lf-col-name">Médecin</th>
+                      {grandCounts.entree > 0 && (
+                        <th>
+                          <span className="lf-full">Entrées</span>
+                          <span className="lf-abbr">Ent.</span>
+                        </th>
+                      )}
                       <th>Plats</th>
-                      <th>Desserts</th>
-                      <th>Boissons</th>
-                      <th>Total</th>
+                      <th>
+                        <span className="lf-full">Desserts</span>
+                        <span className="lf-abbr">Dess.</span>
+                      </th>
+                      <th>
+                        <span className="lf-full">Boissons</span>
+                        <span className="lf-abbr">Bois.</span>
+                      </th>
+                      <th className="lf-col-total">Total</th>
                     </tr>
                   </thead>
                   <tbody>
